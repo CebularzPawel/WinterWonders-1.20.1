@@ -46,6 +46,10 @@ public class ModEntities
             TYPES.register("snow_weasel",()-> EntityType.Builder.of(SnowWeaselEntity::new, MobCategory.CREATURE)
                     .sized(0.4F, .4F).build("snow_weasel"));
 
+    public static final RegistryObject<EntityType<YakEntity>> YAK =
+            TYPES.register("yak", () -> EntityType.Builder.of(YakEntity::new, MobCategory.CREATURE)
+                    .sized(1.4F, 1.6F).build("yak"));
+
     public static final RegistryObject<EntityType<MittenMouseEntity>> MITTEN_MOUSE =
             TYPES.register("mitten_mouse",()-> EntityType.Builder.of(MittenMouseEntity::new, MobCategory.CREATURE)
                     .sized(0.375f, 0.375f).build("mitten_mouse"));

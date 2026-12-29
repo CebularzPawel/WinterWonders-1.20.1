@@ -18,6 +18,8 @@ public class ModBlockTagGenerator extends BlockTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider pProvider) {
+        this.tag(BlockTags.CROPS).add(ModBlocks.RYELIGHT.get());
+
         this.tag(BlockTags.LOGS_THAT_BURN)
                 .add(ModBlocks.GREYPINE_LOG.get())
                 .add(ModBlocks.GREYPINE_WOOD.get())

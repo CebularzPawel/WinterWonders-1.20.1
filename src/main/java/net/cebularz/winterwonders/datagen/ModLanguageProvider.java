@@ -17,12 +17,14 @@ public class ModLanguageProvider extends CoreLanguageProvider {
     protected void addTranslations() {
         add("creativetab.winterwonders_tab", "Winter Wonders");
         addSimpleNameEffect(ModEffects.FROST_RESISTANCE);
+        addSimpleNameEffect(ModEffects.TOASTY);
 
         add(ModEntities.SNOW_WISP.get(), "Snow Wisp");
         add(ModEntities.REVENANT.get(), "Revenant");
         add(ModEntities.BRISK.get(), "Brisk");
         add(ModEntities.PINGIN.get(), "Pingin");
         add(ModEntities.SNOW_WEASEL.get(), "Snow Weasel");
+        add(ModEntities.YAK.get(), "Hearth Yak");
         add(ModEntities.LICH.get(), "The Lich");
 
         addSimpleNameBlock(ModBlocks.HEARTH);
@@ -124,12 +126,23 @@ public class ModLanguageProvider extends CoreLanguageProvider {
         addSimpleItemName(ModItems.COLDSTEEL_LEGGINGS);
         addSimpleItemName(ModItems.COLDSTEEL_BOOTS);
 
+        addSimpleItemName(ModItems.FUR_HOOD);
+        addSimpleItemName(ModItems.FUR_COAT);
+        addSimpleItemName(ModItems.FUR_PANTS);
+        addSimpleItemName(ModItems.FUR_BOOTS);
+
         addSimpleItemName(ModItems.PUCKERBERRY);
+        add(ModBlocks.RYELIGHT.get(), "Ryelight");
+        addSimpleItemName(ModItems.RYELIGHT);
+        addSimpleItemName(ModItems.RYELIGHT_SEEDS);
 
         addSimpleItemName(ModItems.FROSTBITE_WAND);
         addSimpleItemName(ModItems.BLIZZARD_STAFF);
         addItem(ModItems.TITANFELLER, "Titanfeller");
 
+        addSimpleItemName(ModItems.WINTER_FUR);
+        addSimpleItemName(ModItems.HEARTH_DOWN);
+        addSimpleItemName(ModItems.FUR_LINING);
         addSimpleItemName(ModItems.PINGIN_FEATHER);
         addSimpleItemName(ModItems.PINGIN_MEAT);
         addSimpleItemName(ModItems.COOKED_PINGIN_MEAT);

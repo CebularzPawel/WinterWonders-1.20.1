@@ -101,6 +101,11 @@ public class ModItemModelProvider extends ItemModelProvider {
         trimmedArmorItem(ModItems.COLDSTEEL_LEGGINGS);
         trimmedArmorItem(ModItems.COLDSTEEL_BOOTS);
 
+        leatherArmor(ModItems.FUR_HOOD, "helmet");
+        leatherArmor(ModItems.FUR_COAT, "chestplate");
+        leatherArmor(ModItems.FUR_PANTS, "leggings");
+        leatherArmor(ModItems.FUR_BOOTS, "boots");
+
         withExistingParent(ModItems.SNOW_WISP_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(ModItems.REVENANT_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
         withExistingParent(ModItems.BRISK_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
@@ -109,12 +114,17 @@ public class ModItemModelProvider extends ItemModelProvider {
         withExistingParent(ModItems.LICH_SPAWN_EGG.getId().getPath(), mcLoc("item/template_spawn_egg"));
 
         simpleItem(ModItems.PUCKERBERRY);
+        simpleItem(ModItems.RYELIGHT);
+        simpleItem(ModItems.RYELIGHT_SEEDS);
 
         simpleBlockItemBlockTexture(ModBlocks.ARCANILLUM);
         simpleBlockItemBlockTexture(ModBlocks.RIMEBLOOM);
         simpleBlockItemBlockTexture(ModBlocks.MUSCARI);
         simpleBlockItemBlockTexture(ModBlocks.WHITE_MUSCARI);
 
+        simpleItem(ModItems.WINTER_FUR);
+        simpleItem(ModItems.HEARTH_DOWN);
+        withExistingParent(ModItems.FUR_LINING.getId().getPath(), mcLoc("item/leather"));
         simpleItem(ModItems.PINGIN_FEATHER);
         simpleItem(ModItems.PINGIN_MEAT);
         simpleItem(ModItems.COOKED_PINGIN_MEAT);
@@ -127,6 +137,13 @@ public class ModItemModelProvider extends ItemModelProvider {
                 .model(withExistingParent("hearthstone_active", mcLoc("item/generated"))
                         .texture("layer0", modLoc("item/hearthstone_on")))
                 .end();
+    }
+
+    private void leatherArmor(RegistryObject<Item> item, String type) {
+        String leather = "item/leather_" + type;
+        var model = withExistingParent(item.getId().getPath(), mcLoc(leather));
+        trimMaterials.forEach((material, value) -> model.override().predicate(mcLoc("trim_type"), value)
+                .model(getExistingFile(mcLoc(leather + "_" + material.location().getPath() + "_trim"))).end());
     }
 
     private void trimmedArmorItem(RegistryObject<Item> itemRegistryObject) {

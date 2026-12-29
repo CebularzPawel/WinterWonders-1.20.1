@@ -12,6 +12,7 @@ import net.cebularz.winterwonders.item.ModItems;
 import net.cebularz.winterwonders.init.ModTags;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class ModItemTagGenerator extends ItemTagsProvider {
@@ -36,6 +37,10 @@ public class ModItemTagGenerator extends ItemTagsProvider {
                 .add(ModBlocks.MYST_WILLOW_PLANKS.get().asItem())
                 .add(ModBlocks.GREYPINE_PLANKS.get().asItem());
 
+        for (var tag : List.of(ItemTags.TRIMMABLE_ARMOR, ItemTags.FREEZE_IMMUNE_WEARABLES)) {
+            this.tag(tag).add(ModItems.FUR_HOOD.get(), ModItems.FUR_COAT.get(),
+                    ModItems.FUR_PANTS.get(), ModItems.FUR_BOOTS.get());
+        }
         this.tag(ItemTags.TRIMMABLE_ARMOR)
                 .add(ModItems.COLDSTEEL_HELMET.get())
                 .add(ModItems.COLDSTEEL_CHESTPLATE.get())

@@ -6,6 +6,7 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -142,6 +143,12 @@ public class ModBlockLootTables extends BlockLootSubProvider {
                         hasBerries
                 ));
 
+
+        CropBlock ryelight = ModBlocks.RYELIGHT.get();
+        this.add(ryelight, createCropDrops(ryelight, ModItems.RYELIGHT.get(), ModItems.RYELIGHT_SEEDS.get(),
+                LootItemBlockStatePropertyCondition.hasBlockStateProperties(ryelight)
+                        .setProperties(StatePropertiesPredicate.Builder.properties()
+                                .hasProperty(CropBlock.AGE, ryelight.getMaxAge()))));
 
         this.add(ModBlocks.FROSTPETAL.get(),
                 createPetalsDrops(ModBlocks.FROSTPETAL.get()));

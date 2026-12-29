@@ -1,6 +1,9 @@
 package net.cebularz.winterwonders.events;
 
 import net.cebularz.winterwonders.block.ModBlocks;
+import net.cebularz.winterwonders.inventory.YakMenu;
+import net.cebularz.winterwonders.inventory.YakScreen;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.cebularz.winterwonders.entity.models.projectile.OrnamentModel;
 import net.cebularz.winterwonders.entity.renderers.projectile.IceCubeRenderer;
 import net.cebularz.winterwonders.entity.models.*;
@@ -16,8 +19,10 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.DyeableLeatherItem;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -45,6 +50,7 @@ public class ClientModBusEvents {
         EntityRenderers.register(ModEntities.PINGIN.get(), PinginRenderer::new);
         EntityRenderers.register(ModEntities.MITTEN_MOUSE.get(), MittenMouseRenderer::new);
         EntityRenderers.register(ModEntities.SNOW_WEASEL.get(), SnowWeaselRenderer::new);
+        EntityRenderers.register(ModEntities.YAK.get(), YakRenderer::new);
         EntityRenderers.register(ModEntities.BRISK.get(), BriskRenderer::new);
         EntityRenderers.register(ModEntities.LICH.get(), LichRenderer::new);
         EntityRenderers.register(ModEntities.ICICLE.get(), IcicleProjectileRenderer::new);
@@ -53,12 +59,20 @@ public class ClientModBusEvents {
         EntityRenderers.register(ModEntities.THROWING_SPEAR.get(), ThrowingSpearProjectileRenderer::new);
 
         event.enqueueWork(() -> {
+            ItemBlockRenderTypes.setRenderLayer(ModBlocks.ICE_SLUSH.get(), RenderType.translucent());
+            MenuScreens.register(YakMenu.TYPE.get(), YakScreen::new);
             ItemProperties.register(
                     ModItems.HEARTHSTONE.get(),
                     new ResourceLocation(WinterWonders.MOD_ID, "bound"),
                     (stack, level, entity, seed) -> HearthstoneItem.isBound(stack) ? 1.0F : 0.0F
             );
         });
+    }
+
+    @SubscribeEvent
+    public static void registerItemColors(RegisterColorHandlersEvent.Item event) {
+        event.register((stack, layer) -> layer == 0 ? ((DyeableLeatherItem) stack.getItem()).getColor(stack) : -1,
+                ModItems.FUR_HOOD.get(), ModItems.FUR_COAT.get(), ModItems.FUR_PANTS.get(), ModItems.FUR_BOOTS.get());
     }
 
     @SubscribeEvent
@@ -77,6 +91,8 @@ public class ClientModBusEvents {
         event.registerLayerDefinition(PinginBabyModel.BABY_LAYER, PinginBabyModel::createBodyLayer);
         event.registerLayerDefinition(MittenMouseModel.MOUSE_LAYER, MittenMouseModel::createBodyLayer);
         event.registerLayerDefinition(SnowWeaselModel.SNOW_WEASEL_LAYER, SnowWeaselModel::createBodyLayer);
+        event.registerLayerDefinition(YakModel.YAK_LAYER, YakModel::createBodyLayer);
+        event.registerLayerDefinition(YakGearLayer.LAYER, YakGearLayer::createLayer);
         event.registerLayerDefinition(BriskModel.BRISK_LAYER, BriskModel::createBodyLayer);
         event.registerLayerDefinition(LichModel.LICH_LAYER, LichModel::createBodyLayer);
         event.registerLayerDefinition(IcicleProjectileModel.ICICLE_LAYER, IcicleProjectileModel::createBodyLayer);

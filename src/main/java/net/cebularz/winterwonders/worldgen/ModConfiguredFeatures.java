@@ -26,6 +26,7 @@ import net.minecraft.world.level.levelgen.feature.trunkplacers.DarkOakTrunkPlace
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
 import net.cebularz.winterwonders.WinterWonders;
 import net.cebularz.winterwonders.block.ModBlocks;
+import net.cebularz.winterwonders.block.custom.RyelightBlock;
 import net.cebularz.winterwonders.worldgen.tree.greypine.GreypineFoliagePlacer;
 import net.cebularz.winterwonders.worldgen.tree.greypine.GreypineTrunkPlacer;
 
@@ -39,11 +40,17 @@ public final class ModConfiguredFeatures {
 
     public static final ResourceKey<ConfiguredFeature<?,?>> RIMEBLOOM_KEY = registerKey("rimebloom");
     public static final ResourceKey<ConfiguredFeature<?,?>> MUSCARI_KEY = registerKey("muscari");
+    public static final ResourceKey<ConfiguredFeature<?,?>> RYELIGHT_PATCH_KEY = registerKey("ryelight_patch");
     public static final ResourceKey<ConfiguredFeature<?,?>> FROSTPETAL_KEY = registerKey("frostpetal");
 
     public static void bootstrap(BootstapContext<ConfiguredFeature<?, ?>> context) {
         FeatureUtils.register(context, COLDSTONE_SPIKE_KEY, ModFeatures.COLDSTONE_SPIKE.get());
         //register(context, COLDSTONE_SPIKE_KEY, ModFeatures.COLDSTONE_SPIKE.get(), NoneFeatureConfiguration.INSTANCE);
+
+        var ryelight = ModBlocks.RYELIGHT.get();
+        register(context, RYELIGHT_PATCH_KEY, Feature.RANDOM_PATCH, new RandomPatchConfiguration(32, 4, 2,
+                PlacementUtils.onlyWhenEmpty(Feature.SIMPLE_BLOCK, new SimpleBlockConfiguration(
+                        BlockStateProvider.simple(ryelight.getStateForAge(ryelight.getMaxAge()).setValue(RyelightBlock.WILD, true))))));
 
         register(context, WUNDERSHROOM_KEY,Feature.RANDOM_PATCH, new RandomPatchConfiguration(32, 7, 3, PlacementUtils.onlyWhenEmpty(
                         Feature.SIMPLE_BLOCK,

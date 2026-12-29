@@ -39,6 +39,11 @@ public class ModCreativeModeTabs {
                         pOutput.accept(ModItems.COLDSTEEL_LEGGINGS.get());
                         pOutput.accept(ModItems.COLDSTEEL_BOOTS.get());
 
+                        pOutput.accept(ModItems.FUR_HOOD.get());
+                        pOutput.accept(ModItems.FUR_COAT.get());
+                        pOutput.accept(ModItems.FUR_PANTS.get());
+                        pOutput.accept(ModItems.FUR_BOOTS.get());
+
                         pOutput.accept(ModItems.FROSTBITE_WAND.get());
                         pOutput.accept(ModItems.BLIZZARD_STAFF.get());
                         pOutput.accept(ModItems.NOEL_STAFF.get());
@@ -114,7 +119,12 @@ public class ModCreativeModeTabs {
                         pOutput.accept(ModBlocks.WHITE_MUSCARI.get());
 
                         pOutput.accept(ModItems.PUCKERBERRY.get());
+                        pOutput.accept(ModItems.RYELIGHT.get());
+                        pOutput.accept(ModItems.RYELIGHT_SEEDS.get());
 
+                        pOutput.accept(ModItems.WINTER_FUR.get());
+                        pOutput.accept(ModItems.HEARTH_DOWN.get());
+                        pOutput.accept(ModItems.FUR_LINING.get());
                         pOutput.accept(ModItems.PINGIN_FEATHER.get());
                         pOutput.accept(ModItems.PINGIN_MEAT.get());
                         pOutput.accept(ModItems.COOKED_PINGIN_MEAT.get());

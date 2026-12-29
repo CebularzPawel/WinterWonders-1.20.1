@@ -308,6 +308,9 @@ public class ModBlocks {
     public static final RegistryObject<Block> MYST_WILLOW_SAPLING = registerBlock("myst_willow_sapling",
             () -> new SaplingBlock(new MystWillowTreeGrower(), BlockBehaviour.Properties.copy(Blocks.SPRUCE_SAPLING)));
 
+    public static final RegistryObject<RyelightBlock> RYELIGHT = BLOCKS.register("ryelight",
+            () -> new RyelightBlock(BlockBehaviour.Properties.copy(Blocks.WHEAT)));
+
     public static final RegistryObject<Block> PUCKERBERRY_BUSH = BLOCKS.register("puckerberry_bush",
             () -> new PuckerberryBushBlock(BlockBehaviour.Properties.copy(Blocks.SWEET_BERRY_BUSH).noOcclusion().noCollission()));
 

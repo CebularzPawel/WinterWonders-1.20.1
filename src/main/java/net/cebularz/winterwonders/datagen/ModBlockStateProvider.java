@@ -14,6 +14,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import net.cebularz.winterwonders.WinterWonders;
 import net.cebularz.winterwonders.block.custom.PuckerberryBushBlock;
+import net.cebularz.winterwonders.block.custom.RyelightBlock;
 import net.cebularz.winterwonders.block.ModBlocks;
 
 import java.util.Objects;
@@ -140,6 +141,10 @@ public class ModBlockStateProvider extends BlockStateProvider {
         blockItem(ModBlocks.STRIPPED_WYRMSCALE_FIR_LOG);
         blockItem(ModBlocks.STRIPPED_WYRMSCALE_FIR_WOOD);
         puckerberryBush(ModBlocks.PUCKERBERRY_BUSH.get());
+        getVariantBuilder(ModBlocks.RYELIGHT.get()).forAllStatesExcept(state -> {
+            String name = "ryelight_stage" + state.getValue(CropBlock.AGE);
+            return ConfiguredModel.builder().modelFile(cutoutCross(name, modLoc("block/" + name))).build();
+        }, RyelightBlock.WILD);
     }
 
     private void saplingBlock(RegistryObject<Block> blockRegistryObject) {

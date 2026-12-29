@@ -29,6 +29,7 @@ public final class ModPlacedFeatures {
     public static final ResourceKey<PlacedFeature> MAGICAL_FLOWERS_KEY = registerKey("magical_flowers");
 
     public static final ResourceKey<PlacedFeature> MUSCARIS_KEY = registerKey("muscaris");
+    public static final ResourceKey<PlacedFeature> RYELIGHT_PATCH_KEY = registerKey("ryelight_patch");
 
 
     public static void bootstrap(BootstapContext<PlacedFeature> context) {
@@ -52,6 +53,13 @@ public final class ModPlacedFeatures {
         PlacementUtils.register(context,WINTER_FROST_FLOWERS_KEY,configuredFeatures.getOrThrow(
                 ModConfiguredFeatures.RIMEBLOOM_KEY),
                 CountPlacement.of(1),
+                InSquarePlacement.spread(),
+                PlacementUtils.HEIGHTMAP,
+                BiomeFilter.biome());
+
+        PlacementUtils.register(context, RYELIGHT_PATCH_KEY,
+                configuredFeatures.getOrThrow(ModConfiguredFeatures.RYELIGHT_PATCH_KEY),
+                RarityFilter.onAverageOnceEvery(3),
                 InSquarePlacement.spread(),
                 PlacementUtils.HEIGHTMAP,
                 BiomeFilter.biome());

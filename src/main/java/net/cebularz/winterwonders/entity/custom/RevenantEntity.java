@@ -12,6 +12,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.entity.monster.ZombieVillager;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -26,6 +27,9 @@ import net.turtleboi.turtlecore.effect.CoreEffects;
 import javax.annotation.Nullable;
 
 public class RevenantEntity extends Zombie {
+    private static final String TAG_COLD_TIME = "ZombieColdTime";
+    private static final int COLD_THRESHOLD = 600;
+    private static final int SHAKE_DURATION = 100;
     private int lootingLevelOnDeath = 0;
     public RevenantEntity(EntityType<? extends Zombie> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
@@ -85,6 +89,29 @@ public class RevenantEntity extends Zombie {
         float base = super.getEquipmentDropChance(slot);
         float finalChance = base + 0.1F * this.lootingLevelOnDeath;
         return Math.min(finalChance, 1.0F);
+    }
+
+    public static void tickConversion(Zombie zombie) {
+        if (zombie instanceof RevenantEntity || zombie instanceof ZombieVillager) return;
+
+        Level level = zombie.level();
+        CompoundTag data = zombie.getPersistentData();
+        boolean cold = level.getBiome(zombie.blockPosition()).value().getBaseTemperature() < 0.15F;
+        int coldTime = cold ? data.getInt(TAG_COLD_TIME) + 1 : 0;
+        data.putInt(TAG_COLD_TIME, coldTime);
+
+        if (coldTime >= COLD_THRESHOLD - SHAKE_DURATION && coldTime < COLD_THRESHOLD) {
+            if (level.isClientSide) {
+                zombie.setYRot(zombie.getYRot() + (level.random.nextFloat() - 0.5F) * 4.0F);
+                zombie.yRotO = zombie.getYRot();
+                zombie.setPos(zombie.getX() + (level.random.nextDouble() - 0.5D) * 0.05D,
+                        zombie.getY(), zombie.getZ() + (level.random.nextDouble() - 0.5D) * 0.05D);
+            } else {
+                zombie.removeFreeWill();
+            }
+        } else if (coldTime > COLD_THRESHOLD && !level.isClientSide) {
+            convertZombieToRevenant(zombie);
+        }
     }
 
     public static void convertZombieToRevenant(Zombie zombieEntity) {

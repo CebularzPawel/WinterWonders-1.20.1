@@ -9,6 +9,7 @@ import net.cebularz.winterwonders.item.util.ModToolTiers;
 import net.minecraft.core.Direction;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraftforge.common.ForgeSpawnEggItem;
@@ -70,6 +71,23 @@ public class ModItems {
     public static final RegistryObject<Item> COLDSTEEL_BOOTS = ITEMS.register("coldsteel_boots",
             () -> new ModArmorItem(ModArmorMaterials.COLDSTEEL, ArmorItem.Type.BOOTS, new Item.Properties().rarity(Rarity.RARE)));
 
+    public static final RegistryObject<Item> FUR_HOOD = ITEMS.register("fur_hood",
+            () -> new DyeableArmorItem(ArmorMaterials.LEATHER, ArmorItem.Type.HELMET, new Item.Properties()));
+
+    public static final RegistryObject<Item> FUR_COAT = ITEMS.register("fur_coat",
+            () -> new DyeableArmorItem(ArmorMaterials.LEATHER, ArmorItem.Type.CHESTPLATE, new Item.Properties()));
+
+    public static final RegistryObject<Item> FUR_PANTS = ITEMS.register("fur_pants",
+            () -> new DyeableArmorItem(ArmorMaterials.LEATHER, ArmorItem.Type.LEGGINGS, new Item.Properties()));
+
+    public static final RegistryObject<Item> FUR_BOOTS = ITEMS.register("fur_boots",
+            () -> new DyeableArmorItem(ArmorMaterials.LEATHER, ArmorItem.Type.BOOTS, new Item.Properties()) {
+                @Override
+                public boolean canWalkOnPowderedSnow(ItemStack stack, LivingEntity wearer) {
+                    return true;
+                }
+            });
+
     public static final RegistryObject<Item> FROSTBITE_WAND = ITEMS.register("frostbite_wand",
             () -> new FrostbiteWandItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
 
@@ -100,9 +118,23 @@ public class ModItems {
     public static final RegistryObject<Item> WUNDERSHROOM_TREE = ITEMS.register("wundershroom_tree",
             () -> new StandingAndWallBlockItem(ModBlocks.WUNDERSHROOM_TREE.get(), ModBlocks.WUNDERSHROOM_TREE_WALL.get(), new Item.Properties(), Direction.DOWN));
 
+    public static final RegistryObject<Item> RYELIGHT = ITEMS.register("ryelight",
+            () -> new Item(new Item.Properties()));
+    public static final RegistryObject<Item> RYELIGHT_SEEDS = ITEMS.register("ryelight_seeds",
+            () -> new ItemNameBlockItem(ModBlocks.RYELIGHT.get(), new Item.Properties()));
+
     public static final RegistryObject<Item> PUCKERBERRY = ITEMS.register("puckerberry",
             () -> new ItemNameBlockItem(ModBlocks.PUCKERBERRY_BUSH.get(), new Item.Properties().rarity(Rarity.COMMON)
                     .food(new FoodProperties.Builder().nutrition(2).saturationMod(0.1F).build())));
+
+    public static final RegistryObject<Item> WINTER_FUR = ITEMS.register("winter_fur",
+            () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> HEARTH_DOWN = ITEMS.register("hearth_down",
+            () -> new Item(new Item.Properties()));
+
+    public static final RegistryObject<Item> FUR_LINING = ITEMS.register("fur_lining",
+            () -> new Item(new Item.Properties()));
 
     public static final RegistryObject<Item> PINGIN_FEATHER = ITEMS.register("pingin_feather",
             () -> new Item(new Item.Properties()));
